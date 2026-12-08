@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#743047"><link rel="manifest" href="manifest.webmanifest">
+  <title>Shree Sawariya | आसान 2D घर का नक्शा</title>
+  <style>
+    :root{--ink:#173734;--muted:#63736f;--brand:#17695f;--brand2:#dff2e9;--gold:#e9ac54;--paper:#fff;--bg:#f2f5f3;--line:#dce4df;--danger:#a9433c;--shadow:0 12px 34px #17373412}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;transition:.15s}button:hover{background:#105249;transform:translateY(-1px)}button:disabled{background:#aab5b0;cursor:not-allowed;transform:none}.secondary{background:#e8efeb;color:var(--ink)}.secondary:hover{background:#dbe6e0}.danger{background:var(--danger)}.danger:hover{background:#8d332d}
+    header{background:#123d3a;color:#fff;padding:16px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff18;display:grid;place-items:center}.logo svg{width:30px;height:30px}.brand-name{font-weight:800;font-size:19px;letter-spacing:.2px}.brand-sub{font-size:12px;color:#c5ddd5;margin-top:3px}.top-note{font-size:13px;color:#d6e6e0}
+    main{max-width:1180px;margin:auto;padding:24px 20px 48px}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center;padding:28px;border-radius:20px;background:linear-gradient(125deg,#fff,#edf6f1);box-shadow:var(--shadow)}.eyebrow{display:inline-block;padding:6px 10px;border-radius:99px;color:#17695f;background:#dff2e9;font-size:12px;font-weight:700}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:14px 0 10px;max-width:700px}.hero p{max-width:650px;line-height:1.7;color:var(--muted);margin:0 0 18px}.feature-list{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 21px}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 11px;font-size:13px;color:#395c54}.hero-illustration{min-height:215px;border-radius:18px;background:#e4f0e9;display:grid;place-items:center;overflow:hidden}.hero-illustration svg{width:min(100%,340px);height:auto}.smallprint{font-size:12px;color:var(--muted);margin-top:12px}.panel{margin-top:20px;background:var(--paper);padding:22px;border-radius:18px;box-shadow:var(--shadow)}.panel h2{margin:0 0 8px}.panel-intro{color:var(--muted);margin:0 0 16px;line-height:1.6}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label,.room-card label{display:block;color:#415650;font-size:14px;font-weight:700;margin:0 0 12px}.field input,.field select,.room-card input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #cbd8d1;border-radius:9px;background:#fff;color:var(--ink)}input:focus,select:focus{outline:3px solid #17695f22;border-color:var(--brand)}.room-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.room-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fbfcfb}.room-card h3{margin:0 0 10px;font-size:15px}.room-card .room-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.room-card label{font-size:12px;margin-bottom:8px}.room-card input{font-size:14px;padding:9px}.room-card .remove{margin-top:3px;padding:8px 11px;font-size:12px}.form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:9px}.toolbar label{display:block;font-size:12px;color:var(--muted);font-weight:700}.toolbar select{display:block;min-width:170px;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.toolbar input[type=range]{display:block;width:145px;margin-top:14px;accent-color:var(--brand)}.toolbar button{padding:10px 12px;font-size:13px}.status{min-height:21px;margin:12px 0;color:#4a655e;font-size:13px}.canvas-viewport{width:100%;height:min(68vh,720px);overflow:auto;border:1px solid #cedbd3;border-radius:13px;background-color:#f4f7f5;background-image:radial-gradient(#b5c7bd 1px,transparent 1px);background-size:18px 18px;cursor:grab}.canvas-viewport.panning{cursor:grabbing}canvas{display:block;background:#fff;touch-action:none;box-shadow:0 2px 10px #17373418}.plan-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.summary-text{color:var(--muted);font-size:14px}.empty{display:none}.footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
+    @media(max-width:760px){header{padding:14px 16px}.top-note{display:none}main{padding:16px 12px 32px}.hero{grid-template-columns:1fr;padding:22px}.hero-illustration{min-height:150px}.grid-2,.room-list{grid-template-columns:1fr}.panel{padding:17px}.toolbar label{flex:1 1 140px}.toolbar select{width:100%}}
+    @media print{@page{size:A4 landscape;margin:10mm}body{background:#fff}.no-print,header,.hero,#setup,.footer{display:none!important}main{max-width:none;padding:0}.panel{margin:0;padding:0;box-shadow:none}.canvas-viewport{height:auto;overflow:visible;border:0;background:#fff}.canvas-viewport canvas{max-width:100%;height:auto;box-shadow:none}.plan-summary{margin:0 0 8px}.status{display:none}}
+  </style>
+  <style>
+    :root{--ink:#38221f;--muted:#76615f;--brand:#743047;--brand2:#f2e5e8;--gold:#d59c55;--paper:#fffdfa;--bg:#f7f1ed;--line:#e6d8d3;--danger:#a93242;--shadow:0 14px 38px #4020291a}
+    body{background:radial-gradient(ellipse at 8% 0%,#f3e6dc 0,transparent 35%),linear-gradient(145deg,#faf6f1,#edf3f9 75%,#f5ebed);color:var(--ink)}
+    header{background:linear-gradient(110deg,#48251f 0%,#74283b 54%,#244f82 100%);box-shadow:0 5px 20px #321b2026}
+    .logo{background:#ffffff20;border:1px solid #ffffff30}
+    .hero{background:linear-gradient(125deg,#fffdfa 0%,#f7ece8 48%,#eaf1f8 100%);border:1px solid #e6d5ce;box-shadow:0 16px 40px #51283318}
+    .eyebrow{background:#f2e5e8;color:#743047}
+    .chip{border-color:#e5d5cf;color:#543832;background:#fffdfa}
+    .hero-illustration{background:linear-gradient(140deg,#f1dfd3,#e4eaf5 58%,#f4e4e8)}
+    .panel{border:1px solid #e5d8d2;box-shadow:0 10px 30px #4c283112}
+    button{background:linear-gradient(115deg,#743047,#245a91);box-shadow:0 5px 14px #49304a2a}
+    button:hover{background:linear-gradient(115deg,#602238,#1e4b7c)}
+    .secondary{background:linear-gradient(120deg,#f3e8e3,#e8eef6);color:#4b302d;border:1px solid #e2d5d0;box-shadow:none}
+    .secondary:hover{background:linear-gradient(120deg,#ead9d3,#dce6f2)}
+    .danger{background:linear-gradient(115deg,#a93242,#762840)}
+    .room-card:nth-child(4n+1){background:#fff5ec;border-color:#eed5c4}.room-card:nth-child(4n+2){background:#eef4fb;border-color:#d0dff0}.room-card:nth-child(4n+3){background:#f8edf0;border-color:#ebd2d9}.room-card:nth-child(4n){background:#f5f0e9;border-color:#e5d9c9}
+    .canvas-viewport{background-color:#f4f1ee;background-image:radial-gradient(#bda9a3 1px,transparent 1px);border-color:#d9c7c0}
+    .status{color:#60434a}
+    .compass-row{background:linear-gradient(110deg,#fbf4ee,#eef3fa)!important;border-color:#dfd0ca!important}
+    .compass{border-color:#743047!important;color:#38221f}
+    @media(max-width:760px){.hero{background:linear-gradient(160deg,#fffdfa,#f5e9e5 58%,#eaf1f8)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 22 24 7l19 15v20H5V22Z" stroke="#F5D194" stroke-width="3" stroke-linejoin="round"/><path d="M18 42V27h12v15M11 24h8v-7M29 17h8v7" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+      <div><div class="brand-name">Shree Sawariya</div><div class="brand-sub">घर का नक्शा • आसान 2D प्लानर</div></div>
+    </div>
+    <div class="top-note">आपके प्लॉट के हिसाब से सरल नक्शा</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">सरल • ऑफलाइन • हिंदी</span>
+        <h1>घर का शुरुआती नक्शा, अपने तरीके से बनाइए</h1>
+        <p>प्लॉट और कमरे का माप भरें। कमरे अपने आप रखें या खुद उनकी जगह तय करें। फिर नक्शे पर दीवारें, दरवाजे और खिड़कियाँ लगाएँ।</p>
+        <div class="feature-list"><span class="chip">✓ फीट में माप</span><span class="chip">✓ नक्शा सेव करें</span><span class="chip">✓ प्रिंट / PDF</span></div>
+        <button id="startButton" type="button">नया नक्शा बनाना शुरू करें</button>
+        <button id="loadSavedButton" class="secondary" type="button">सेव नक्शा खोलें</button>
+        <button id="downloadApp" class="secondary" type="button">सॉफ्टवेयर डाउनलोड करें</button>
+        <div class="smallprint">यह शुरुआती 2D प्लानर है। निर्माण से पहले माप और नक्शे की जाँच किसी योग्य विशेषज्ञ से कराएँ।</div>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 340 220" fill="none">
+          <rect x="36" y="27" width="268" height="166" rx="7" fill="#fff" stroke="#234C44" stroke-width="6"/>
+          <path d="M36 112h117V27M153 112h151M153 112v81M226 112v81" stroke="#2E655A" stroke-width="5"/>
+          <path d="M153 74h52M179 74v38M226 151h40" stroke="#D59A47" stroke-width="5" stroke-linecap="round"/>
+          <path d="M72 65h34M72 72h34M245 55h34M245 62h34" stroke="#71AFC2" stroke-width="5"/>
+          <text x="94" y="145" text-anchor="middle" fill="#345A50" font-size="13" font-family="Arial">बैठक</text>
+          <text x="225" y="145" text-anchor="middle" fill="#345A50" font-size="13" font-family="Arial">कमरा</text>
+          <text x="111" y="176" text-anchor="middle" fill="#345A50" font-size="13" font-family="Arial">रसोई</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="setup" class="panel" hidden>
+      <h2>नक्शे की जानकारी</h2>
+      <p class="panel-intro">माप फीट में भरें। कमरे खाली जगह में अपने आप लगेंगे; आप बाद में उन्हें mouse से खिसका भी सकते हैं।</p>
+      <div class="grid-2">
+        <div class="field"><label for="customer">ग्राहक का नाम</label><input id="customer" placeholder="नाम लिखें"></div>
+        <div class="field"><label for="layoutMode">कमरे लगाने का तरीका</label><select id="layoutMode"><option value="auto">स्मार्ट ऑटो लेआउट</option><option value="manual">मैं जगह तय करूँगा</option></select></div>
+        <div class="field"><label for="plotWidth">प्लॉट की चौड़ाई — फीट</label><input id="plotWidth" type="number" min="1" step="0.5" placeholder="30"></div>
+        <div class="field"><label for="plotLength">प्लॉट की लंबाई — फीट</label><input id="plotLength" type="number" min="1" step="0.5" placeholder="40"></div>
+      </div>
+      <h2 style="margin-top:12px">कमरे जोड़ें</h2>
+      <p class="panel-intro">कमरे का नाम, लंबाई और चौड़ाई जरूरी है। मैनुअल तरीके में बाईं और सामने से दूरी भी भरें।</p>
+      <div id="roomInputs" class="room-list"></div>
+      <div class="form-actions"><button id="addRoom" class="secondary" type="button">+ कमरा जोड़ें</button><button id="makePlan" type="button">2D नक्शा बनाएँ</button></div>
+    </section>
+
+    <section id="workspace" class="panel" hidden>
+      <div class="plan-summary"><div><h2>आपका 2D नक्शा</h2><div id="planInfo" class="summary-text"></div></div><button id="backToSetup" class="secondary no-print" type="button">माप बदलें</button></div>
+      <div id="editorControls" class="no-print" style="margin-top:15px">
+        <div class="toolbar">
+          <button id="show2d" class="secondary" type="button">2D नक्शा</button><button id="show3d" type="button">3D preview</button>
+          <label>काम चुनें<select id="toolMode"><option value="wall">दीवार बनाएँ</option><option value="selectWall">दीवार चुनें</option><option value="placeText">लिखावट रखें</option><option value="mark">तीर / गोला बनाएँ</option><option value="moveMark">तीर / गोला खिसकाएँ</option><option value="resizeMark">तीर / गोला छोटा-बड़ा करें</option><option value="move">कमरा खिसकाएँ</option><option value="door">दरवाजा रखें</option><option value="window">खिड़की रखें</option><option value="moveOpening">दरवाजा/खिड़की खिसकाएँ</option><option value="furniture">फर्नीचर रखें</option><option value="moveFurniture">फर्नीचर खिसकाएँ</option><option value="pan">नक्शा ले जाएँ</option></select></label>
+          <label>नक्शे पर लिखें<input id="mapTextInput" type="text" maxlength="80" placeholder="जैसे: पूजा घर"></label>
+          <label>आकार चुनें<select id="markType"><option value="arrow">तीर</option><option value="doubleArrow">दो सिरों वाला तीर</option><option value="circle">गोला</option><option value="oval">अंडाकार</option><option value="triangle">त्रिकोण</option><option value="box">चौकोर घेरा</option></select></label>
+          <label>निशान का आकार<input id="markSize" type="range" min="1" max="12" value="4"></label>
+          <label>सामान चुनें<select id="furnitureType">
+            <optgroup label="कमरे का सामान"><option value="bed">बिस्तर · 6 × 6 फीट</option><option value="singleBed">सिंगल बेड · 3.5 × 6.5 फीट</option><option value="cupboard">अलमारी · 2 × 6 फीट</option><option value="wardrobe">ड्रेसिंग / वार्डरोब</option><option value="sofa">सोफा · 6 × 3 फीट</option><option value="table">मेज़ · 4 × 3 फीट</option><option value="sideTable">साइड टेबल</option><option value="desk">पढ़ाई की मेज़</option><option value="chair">कुर्सी · 2 × 2 फीट</option><option value="dining">डाइनिंग टेबल · 5 × 3 फीट</option><option value="shoeRack">जूते की रैक</option><option value="tv">टीवी यूनिट</option><option value="pooja">पूजा कैबिनेट</option><option value="mirror">आईना / ड्रेसिंग</option></optgroup>
+            <optgroup label="रसोई और बाथरूम"><option value="fridge">फ्रिज</option><option value="stove">चूल्हा / स्टोव</option><option value="sink">रसोई सिंक</option><option value="washbasin">वॉश बेसिन</option><option value="toilet">टॉयलेट</option><option value="shower">शॉवर</option><option value="bathtub">बाथटब</option><option value="washing">वॉशिंग मशीन</option><option value="geyser">गीज़र</option></optgroup>
+            <optgroup label="बिजली और सजावट"><option value="fan">सीलिंग फैन</option><option value="light">लाइट पॉइंट</option><option value="plant">गमला / पौधा</option><option value="stairs">सीढ़ियाँ</option><option value="waterTank">पानी की टंकी</option></optgroup>
+            <optgroup label="गाड़ी और लोग"><option value="bike">बाइक</option><option value="car">कार</option><option value="person">व्यक्ति</option><option value="boy">लड़का</option><option value="girl">लड़की</option></optgroup>
+            <option value="custom">अपनी चीज़ और माप</option></select></label>
+          <label id="customNameWrap" hidden>चीज़ का नाम<input id="customName" type="text" placeholder="जैसे पूजा कैबिनेट"></label>
+          <label id="customSizeWrap" hidden>अपना माप (चौड़ाई × लंबाई, फीट)<span style="display:flex;gap:6px"><input id="customWidth" type="number" min="0.5" step="0.5" placeholder="चौड़ाई"><input id="customLength" type="number" min="0.5" step="0.5" placeholder="लंबाई"></span></label>
+          <button id="copyFurniture" class="secondary" type="button" disabled>चुना सामान कॉपी करें</button>
+          <button id="deleteFurniture" class="secondary" type="button" disabled>चुना सामान हटाएँ</button>
+          <label>नक्शे का आकार<input id="zoom" type="range" min="8" max="28" value="18"></label>
+          <button id="autoOpenings" class="secondary" type="button">अपने आप दरवाजे-खिड़कियाँ</button>
+          <button id="clearOpenings" class="secondary" type="button">दरवाजे-खिड़कियाँ हटाएँ</button>
+          <button id="deleteSelectedWall" class="danger" type="button" disabled>चुनी दीवार हटाएँ</button><button id="undoWall" class="secondary" type="button" disabled>आखिरी दीवार हटाएँ</button>
+          <button id="clearWalls" class="secondary" type="button" disabled>सभी हाथ से बनी दीवारें हटाएँ</button>
+          <button id="savePlan" type="button">नक्शा सेव करें</button>
+          <button id="exportJson" class="secondary" type="button">नक्शा फ़ाइल डाउनलोड</button>
+          <button id="importJson" class="secondary" type="button">सेव फ़ाइल खोलें</button>
+          <button id="exportPng" class="secondary" type="button">तस्वीर डाउनलोड</button>
+          <button id="printPlan" type="button">प्रिंट / PDF</button>
+          <input id="filePicker" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="compass-row" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;background:#f8fbf9;border:1px solid #dce4df;border-radius:12px"><style>.compass{width:64px;height:64px;border:2px solid #6254d9;border-radius:50%;position:relative;background:white;font:bold 11px Arial}.compass-n,.compass-e,.compass-s,.compass-w{position:absolute}.compass-n{top:2px;left:27px}.compass-s{bottom:2px;left:27px}.compass-e{right:5px;top:24px}.compass-w{left:5px;top:24px}.compass-arrow{position:absolute;left:22px;top:19px;color:#d34d37;font-size:20px;transform-origin:50% 13px}</style><label for="mapTopDirection">नक्शे का ऊपर वाला सिरा<select id="mapTopDirection"><option value="N">उत्तर (North)</option><option value="E">पूर्व (East)</option><option value="S">दक्षिण (South)</option><option value="W">पश्चिम (West)</option></select></label><div class="compass" aria-label="दिशा सूचक"><span class="compass-n">N</span><span class="compass-e">E</span><span class="compass-s">S</span><span class="compass-w">W</span><span id="compassArrow" class="compass-arrow">▲</span></div><span id="compassHint">नक्शे का ऊपर वाला सिरा उत्तर है।</span></div>
+      <div id="status" class="status" role="status">दीवार के लिए drag करें। फर्नीचर रखने के लिए सामान चुनकर कमरे में click करें।</div>
+      <div id="canvasViewport" class="canvas-viewport"><canvas id="planCanvas" aria-label="घर के नक्शे का कैनवास"></canvas></div>
+      <div id="canvas3dViewport" class="canvas-viewport" hidden><canvas id="planCanvas3d" aria-label="घर का isometric 3D preview"></canvas></div>
+    </section>
+    <p class="footer">Shree Sawariya 2D Planner · नक्शा इसी डिवाइस में सेव होता है · माप की दोबारा जाँच करें</p>
+  </main>
+
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = 'shreeSawariyaProjectV1';
+    const FURNITURE = {
+      bed: { label: 'बिस्तर', width: 6, length: 6 },
+      singleBed: { label: 'सिंगल बेड', width: 3.5, length: 6.5 },
+      cupboard: { label: 'अलमारी', width: 2, length: 6 },
+      sofa: { label: 'सोफा', width: 6, length: 3 },
+      table: { label: 'मेज़', width: 4, length: 3 },
+      chair: { label: 'कुर्सी', width: 2, length: 2 },
+      dining: { label: 'डाइनिंग टेबल', width: 5, length: 3 },
+      fridge: { label: 'फ्रिज', width: 2, length: 2 },
+      stove: { label: 'चूल्हा / स्टोव', width: 2.5, length: 2.5 },
+      sink: { label: 'रसोई सिंक', width: 3, length: 2 },
+      washbasin: { label: 'वॉश बेसिन', width: 2, length: 2 },
+      toilet: { label: 'टॉयलेट', width: 3, length: 4 },
+      shower: { label: 'शॉवर', width: 3, length: 3 },
+      bathtub: { label: 'बाथटब', width: 5, length: 2.5 },
+      wardrobe: { label: 'ड्रेसिंग / वार्डरोब', width: 3, length: 2 },
+      tv: { label: 'टीवी यूनिट', width: 4, length: 1.5 },
+      washing: { label: 'वॉशिंग मशीन', width: 2.5, length: 2.5 },
+      bike: { label: 'बाइक', width: 2.5, length: 6.5 },
+      car: { label: 'कार', width: 6, length: 13 },
+      person: { label: 'व्यक्ति', width: 1.5, length: 1.5 },
+      boy: { label: 'लड़का', width: 1.5, length: 1.5 },
+      girl: { label: 'लड़की', width: 1.5, length: 1.5 },
+      sideTable: { label: 'साइड टेबल', width: 1.5, length: 1.5 },
+      desk: { label: 'पढ़ाई की मेज़', width: 4, length: 2 },
+      shoeRack: { label: 'जूते की रैक', width: 3, length: 1.5 },
+      pooja: { label: 'पूजा कैबिनेट', width: 2, length: 1.5 },
+      mirror: { label: 'आईना / ड्रेसिंग', width: 2, length: 1 },
+      geyser: { label: 'गीज़र', width: 1.5, length: 1.5 },
+      fan: { label: 'सीलिंग फैन', width: 3, length: 3 },
+      light: { label: 'लाइट पॉइंट', width: 1, length: 1 },
+      plant: { label: 'गमला / पौधा', width: 1.5, length: 1.5 },
+      stairs: { label: 'सीढ़ियाँ', width: 3, length: 10 },
+      waterTank: { label: 'पानी की टंकी', width: 5, length: 5 }
+    };
+    const form = $('setup'), workspace = $('workspace'), roomInputs = $('roomInputs');
+    let roomCount = 0, plan = null, walls = [], selectedWall = -1, openings = [], furniture = [], selectedFurniture = -1, mapTexts = [], marks = [], selectedMark = -1, markDrag = null, scale = 18;
+    let canvas, ctx, viewport, canvas3d, ctx3d, viewport3d, dragStart = null, dragNow = null, panStart = null, roomDrag = null, openingDrag = null, furnitureDrag = null;
+
+    $('mapTopDirection').addEventListener('change',()=>{const d=$('mapTopDirection').value,rot={N:0,E:-90,S:180,W:90}[d];$('compassArrow').style.transform='rotate('+rot+'deg)';$('compassHint').textContent='नक्शे का ऊपर वाला सिरा '+({N:'उत्तर',E:'पूर्व',S:'दक्षिण',W:'पश्चिम'}[d])+' है; लाल तीर उत्तर दिखाता है।';});$('mapTopDirection').dispatchEvent(new Event('change'));$('startButton').addEventListener('click', () => { form.hidden = false; form.scrollIntoView({behavior:'smooth'}); });
+    $('addRoom').addEventListener('click', () => addRoom());
+    $('makePlan').addEventListener('click', makePlan);
+    $('backToSetup').addEventListener('click', () => { form.hidden = false; form.scrollIntoView({behavior:'smooth'}); });
+    $('printPlan').addEventListener('click', () => window.print());
+    $('savePlan').addEventListener('click', savePlan);
+    $('exportJson').addEventListener('click', downloadJson);
+    $('importJson').addEventListener('click', () => $('filePicker').click());
+    $('filePicker').addEventListener('change', importJson);
+    $('exportPng').addEventListener('click', downloadPng);
+    $('downloadApp').addEventListener('click',()=>downloadBlob(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),'Shree-Sawariya.html'));
+
+    function addRoom(name='', length='', width='', left='', top='') {
+      roomCount++;
+      const card = document.createElement('article'); card.className='room-card';
+      const title = document.createElement('h3'); title.textContent='कमरा '+roomCount; card.appendChild(title);
+      const fields={};
+      function field(labelText,key,value,type='number') {
+        const label=document.createElement('label'); label.textContent=labelText;
+        const input=document.createElement('input'); input.type=type; input.value=value; input.dataset.field=key;
+        if(type==='number'){input.min='0';input.step='0.5';}
+        label.appendChild(input); card.querySelector('.room-fields')?.appendChild(label); return input;
+      }
+      const nameLabel=document.createElement('label'); nameLabel.textContent='कमरे का नाम';
+      fields.name=document.createElement('input'); fields.name.type='text'; fields.name.value=name; fields.name.placeholder='जैसे बैठक'; nameLabel.appendChild(fields.name); card.appendChild(nameLabel);
+      const row=document.createElement('div'); row.className='room-fields'; card.appendChild(row);
+      for(const [caption,key,value] of [['लंबाई (फीट)','length',length],['चौड़ाई (फीट)','width',width],['बाईं दूरी (फीट)','left',left],['सामने दूरी (फीट)','top',top]]) {
+        const label=document.createElement('label'); label.textContent=caption;
+        const input=document.createElement('input'); input.type='number'; input.min='0'; input.step='0.5'; input.value=value; input.dataset.field=key; label.appendChild(input); row.appendChild(label); fields[key]=input;
+      }
+      const remove=document.createElement('button'); remove.type='button'; remove.className='danger remove'; remove.textContent='कमरा हटाएँ';
+      remove.addEventListener('click',()=>{card.remove();renumberRooms();}); card.appendChild(remove);
+      card.fields=fields; roomInputs.appendChild(card);
+    }
+    function renumberRooms(){const cards=roomInputs.querySelectorAll('.room-card');cards.forEach((c,i)=>c.querySelector('h3').textContent='कमरा '+(i+1));roomCount=cards.length;}
+    addRoom('बैठक');addRoom('Bedroom 1');addRoom('Bedroom 2');addRoom('रसोई');
+
+    function makePlan(){
+      const customer=$('customer').value.trim(), width=Number($('plotWidth').value), length=Number($('plotLength').value), mode=$('layoutMode').value;
+      if(!customer||!Number.isFinite(width)||!Number.isFinite(length)||width<=0||length<=0){alert('ग्राहक का नाम और प्लॉट की सही माप भरें।');return;}
+      const rooms=[];
+      for(const card of roomInputs.querySelectorAll('.room-card')){
+        const f=card.fields, r={name:f.name.value.trim(),length:Number(f.length.value),width:Number(f.width.value),left:f.left.value===''?null:Number(f.left.value),top:f.top.value===''?null:Number(f.top.value)};
+        if(!r.name||f.length.value===''||f.width.value===''||!Number.isFinite(r.length)||!Number.isFinite(r.width)||r.length<=0||r.width<=0){alert('हर कमरे का नाम, लंबाई और चौड़ाई भरें।');return;}
+        if(!((r.length<=length&&r.width<=width)||(r.width<=length&&r.length<=width))){alert(r.name+' प्लॉट से बड़ा है।');return;}
+        rooms.push(r);
+      }
+      if(!rooms.length){alert('कम से कम एक कमरा जोड़ें।');return;}
+      if(mode==='auto'){
+        if(!autoArrange(rooms,length,width)){alert('इस सरल ऑटो लेआउट में सभी कमरे नहीं आ रहे। प्लॉट बड़ा करें या मैनुअल जगह दें।');return;}
+      }else{
+        const error=validateManual(rooms,length,width);if(error){alert(error);return;}
+      }
+      renderPlan({customer,width,length,rooms},[],[],18);
+    }
+    function autoArrange(rooms,length,width){
+      let x=0,y=0,rowHeight=0;
+      for(const r of rooms){
+        let l=r.length,w=r.width;
+        const normal=l<=length&&w<=width, rotated=w<=length&&l<=width;
+        if(!normal&&rotated)[l,w]=[w,l];
+        if(x+w>width){x=0;y+=rowHeight;rowHeight=0;}
+        if(x+w>width||y+l>length)return false;
+        r.left=x;r.top=y;r.length=l;r.width=w;x+=w;rowHeight=Math.max(rowHeight,l);
+      }
+      return true;
+    }
+    function validateManual(rooms,length,width){
+      for(const r of rooms){if(r.left===null||r.top===null||!Number.isFinite(r.left)||!Number.isFinite(r.top)||r.left<0||r.top<0)return 'मैनुअल तरीके में हर कमरे की बाईं और सामने की दूरी भरें।';if(r.left+r.width>width||r.top+r.length>length)return r.name+' प्लॉट की सीमा से बाहर है।';}
+      for(let i=0;i<rooms.length;i++)for(let j=i+1;j<rooms.length;j++){if(overlap(rooms[i],rooms[j]))return rooms[i].name+' और '+rooms[j].name+' आपस में टकरा रहे हैं।';}
+      return '';
+    }
+    function overlap(a,b){return a.left<b.left+b.width&&a.left+a.width>b.left&&a.top<b.top+b.length&&a.top+a.length>b.top;}
+    function roundHalf(n){return Math.round(n*2)/2;}
+
+    function renderPlan(nextPlan,nextWalls=[],nextOpenings=[],nextScale=18,nextFurniture=[]){
+      plan=nextPlan;walls=nextWalls;openings=nextOpenings;furniture=nextFurniture;mapTexts=[];marks=[];selectedMark=-1;selectedFurniture=-1;scale=Math.min(28,Math.max(8,Number(nextScale)||18));
+      $('planInfo').textContent='ग्राहक: '+plan.customer+' · प्लॉट: '+plan.width+' × '+plan.length+' फीट';
+      form.hidden=true;workspace.hidden=false;canvas=$('planCanvas');ctx=canvas.getContext('2d');viewport=$('canvasViewport');canvas3d=$('planCanvas3d');ctx3d=canvas3d.getContext('2d');viewport3d=$('canvas3dViewport');
+      $('zoom').value=scale;viewport.hidden=false;viewport3d.hidden=true;bindEditor();resizeCanvas();workspace.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function resizeCanvas(){
+      if(!plan||!canvas)return;scale=Number($('zoom').value);
+      const dpr=window.devicePixelRatio||1,cw=Math.ceil(plan.width*scale+8),ch=Math.ceil(plan.length*scale+8);
+      canvas.style.width=cw+'px';canvas.style.height=ch+'px';canvas.width=Math.ceil(cw*dpr);canvas.height=Math.ceil(ch*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();if(viewport3d&&!viewport3d.hidden)draw3D();
+    }
+    function draw(){
+      if(!plan||!ctx)return;const cw=parseFloat(canvas.style.width),ch=parseFloat(canvas.style.height);ctx.clearRect(0,0,cw,ch);ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);
+      for(let x=0;x<=plan.width;x+=1){ctx.beginPath();ctx.strokeStyle=x%5===0?'#d8e1dc':'#eef2ef';ctx.lineWidth=x%5===0?1.2:.7;ctx.moveTo(4+x*scale,4);ctx.lineTo(4+x*scale,4+plan.length*scale);ctx.stroke();}
+      for(let y=0;y<=plan.length;y+=1){ctx.beginPath();ctx.strokeStyle=y%5===0?'#d8e1dc':'#eef2ef';ctx.lineWidth=y%5===0?1.2:.7;ctx.moveTo(4,4+y*scale);ctx.lineTo(4+plan.width*scale,4+y*scale);ctx.stroke();}
+      ctx.strokeStyle='#143e39';ctx.lineWidth=5;ctx.strokeRect(3,3,plan.width*scale+2,plan.length*scale+2);
+      for(const r of plan.rooms){const x=4+r.left*scale,y=4+r.top*scale,w=r.width*scale,h=r.length*scale;ctx.fillStyle='#fbfdfb';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#41665d';ctx.lineWidth=2.5;ctx.strokeRect(x,y,w,h);ctx.fillStyle='#193e38';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 15px Arial';ctx.fillText(r.name,x+w/2,y+h/2-8,Math.max(20,w-10));ctx.font='13px Arial';ctx.fillText(r.length+' × '+r.width+' फीट',x+w/2,y+h/2+11,Math.max(20,w-10));}
+      for(const o of openings)drawOpening(o);
+      ctx.lineCap='square';ctx.lineWidth=6;for(let i=0;i<walls.length;i++){ctx.strokeStyle=i===selectedWall?'#e14f27':'#173734';ctx.lineWidth=i===selectedWall?9:6;drawWall(walls[i]);}
+      furniture.forEach((item,i)=>drawFurniture(item,i));
+      mapTexts.forEach(t=>{ctx.fillStyle='#173734';ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t.text,4+t.x*scale,4+t.y*scale,Math.max(20,plan.width*scale));});
+      marks.forEach((m,i)=>drawMark(m,i===selectedMark));
+      if(dragStart&&dragNow){ctx.strokeStyle='#d28a36';ctx.lineWidth=5;drawWall(makeWall(dragStart,dragNow));}
+      $('undoWall').disabled=walls.length===0;$('clearWalls').disabled=walls.length===0;$('deleteSelectedWall').disabled=selectedWall<0;
+      $('copyFurniture').disabled=selectedFurniture<0;$('deleteFurniture').disabled=selectedFurniture<0;
+      if(viewport3d&&!viewport3d.hidden)draw3D();
+    }
+    function drawFurniture(item,index){const spec=FURNITURE[item.type],label=item.label||(spec&&spec.label);if(!label)return;const x=4+item.left*scale,y=4+item.top*scale,w=item.width*scale,h=item.length*scale;ctx.fillStyle=index===selectedFurniture?'#e5b45d':'#f6e7c9';ctx.fillRect(x,y,w,h);ctx.strokeStyle=index===selectedFurniture?'#a15a14':'#9e8051';ctx.lineWidth=index===selectedFurniture?3:1.5;ctx.strokeRect(x,y,w,h);ctx.fillStyle='#493d2b';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 12px Arial';ctx.fillText(label,x+w/2,y+h/2,Math.max(15,w-4));}
+    function drawOpening(o){
+      const r=plan.rooms[o.roomIndex];if(!r)return;const p=o.position??.5;ctx.strokeStyle=o.type==='door'?'#9b562f':'#2583a1';ctx.lineWidth=5;ctx.beginPath();
+      if(o.side==='top'||o.side==='bottom'){const x=4+(r.left+r.width*p)*scale,y=4+(o.side==='top'?r.top:r.top+r.length)*scale;ctx.moveTo(x-18,y);ctx.lineTo(x+18,y);}else{const x=4+(o.side==='left'?r.left:r.left+r.width)*scale,y=4+(r.top+r.length*p)*scale;ctx.moveTo(x,y-18);ctx.lineTo(x,y+18);}ctx.stroke();
+    }
+    function wallAt(p){let b=-1,d0=.8;for(let i=0;i<walls.length;i++){let w=walls[i],dx=w.x2-w.x1,dy=w.y2-w.y1,l=dx*dx+dy*dy;if(!l)continue;let t=Math.max(0,Math.min(1,((p.x-w.x1)*dx+(p.y-w.y1)*dy)/l)),d=Math.hypot(p.x-w.x1-t*dx,p.y-w.y1-t*dy);if(d<d0){d0=d;b=i;}}return b;} function drawWall(w){if(!w)return;ctx.beginPath();ctx.moveTo(4+w.x1*scale,4+w.y1*scale);ctx.lineTo(4+w.x2*scale,4+w.y2*scale);ctx.stroke();}
+    function drawMark(m,selected=false){const x1=4+m.x1*scale,y1=4+m.y1*scale,x2=4+m.x2*scale,y2=4+m.y2*scale;ctx.strokeStyle=selected?'#d34d37':'#6254d9';ctx.lineWidth=2.5;ctx.beginPath();if(m.type==='circle'||m.type==='oval'){ctx.ellipse((x1+x2)/2,(y1+y2)/2,Math.max(2,Math.abs(x2-x1)/2),Math.max(2,Math.abs(y2-y1)/2),0,0,Math.PI*2);ctx.stroke();}else if(m.type==='box'){ctx.strokeRect(x1,y1,x2-x1,y2-y1);}else if(m.type==='triangle'){ctx.moveTo((x1+x2)/2,y1);ctx.lineTo(x2,y2);ctx.lineTo(x1,y2);ctx.closePath();ctx.stroke();}else{const a=Math.atan2(y2-y1,x2-x1),h=10;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);for(const sign of(m.type==='doubleArrow'?[-1,1]:[1])){const x=sign===1?x2:x1,y=sign===1?y2:y1,ang=sign===1?a:a+Math.PI;ctx.moveTo(x,y);ctx.lineTo(x-h*Math.cos(ang-.5),y-h*Math.sin(ang-.5));ctx.moveTo(x,y);ctx.lineTo(x-h*Math.cos(ang+.5),y-h*Math.sin(ang+.5));}ctx.stroke();}if(selected){ctx.fillStyle='#d34d37';ctx.fillRect(x2-4,y2-4,8,8);}}
+    function draw3D(){
+      if(!plan||!ctx3d)return;
+      const dpr=window.devicePixelRatio||1,s=Math.min(18,900/(plan.width+plan.length)),height=9,pad=34;
+      const cw=Math.ceil((plan.width+plan.length)*s*.62+pad*2),ch=Math.ceil((plan.width+plan.length)*s*.31+height*s*.7+pad*2);
+      canvas3d.style.width=cw+'px';canvas3d.style.height=ch+'px';canvas3d.width=Math.ceil(cw*dpr);canvas3d.height=Math.ceil(ch*dpr);ctx3d.setTransform(dpr,0,0,dpr,0,0);
+      ctx3d.clearRect(0,0,cw,ch);ctx3d.fillStyle='#f8fbf9';ctx3d.fillRect(0,0,cw,ch);
+      function P(x,y,z=0){return{x:pad+(x-y)*s*.62+plan.length*s*.62,y:pad+(x+y)*s*.31+(height-z)*s*.7};}
+      function polygon(points,fill,stroke='#56766b',line=1){ctx3d.beginPath();points.forEach((q,i)=>{const p=P(q[0],q[1],q[2]);if(i===0)ctx3d.moveTo(p.x,p.y);else ctx3d.lineTo(p.x,p.y);});ctx3d.closePath();ctx3d.fillStyle=fill;ctx3d.fill();ctx3d.strokeStyle=stroke;ctx3d.lineWidth=line;ctx3d.stroke();}
+      function face(a,b,z,color){polygon([[a.x,a.y,0],[b.x,b.y,0],[b.x,b.y,z],[a.x,a.y,z]],color);}
+      function edge(room,side,t){if(side==='top')return{x:room.left+room.width*t,y:room.top};if(side==='bottom')return{x:room.left+room.width*t,y:room.top+room.length};if(side==='left')return{x:room.left,y:room.top+room.length*t};return{x:room.left+room.width,y:room.top+room.length*t};}
+      polygon([[0,0,0],[plan.width,0,0],[plan.width,plan.length,0],[0,plan.length,0]],'#edf3ef','#315a50',2);
+      const ordered=[...plan.rooms].sort((a,b)=>(a.left+a.top)-(b.left+b.top));
+      for(const r of ordered){
+        const x1=r.left,y1=r.top,x2=x1+r.width,y2=y1+r.length;
+        polygon([[x1,y1,0],[x2,y1,0],[x2,y2,0],[x1,y2,0]],'#fff','#88a197',1);
+        face({x:x1,y:y1},{x:x2,y:y1},height,'rgba(116,147,133,.38)');
+        face({x:x2,y:y1},{x:x2,y:y2},height,'rgba(80,121,106,.42)');
+        face({x:x2,y:y2},{x:x1,y:y2},height,'rgba(91,130,116,.35)');
+        face({x:x1,y:y2},{x:x1,y:y1},height,'rgba(143,165,152,.4)');
+        const balcony=/बालकनी|गैलरी|balcony|gallery|terrace/i.test(r.name);
+        if(balcony){
+          const rails=[[{x:x1,y:y1},{x:x2,y:y1}],[{x:x2,y:y1},{x:x2,y:y2}],[{x:x2,y:y2},{x:x1,y:y2}],[{x:x1,y:y2},{x:x1,y:y1}]];
+          for(const [a,b] of rails){const pa=P(a.x,a.y,0),pb=P(b.x,b.y,0),qa=P(a.x,a.y,3),qb=P(b.x,b.y,3);ctx3d.fillStyle='rgba(110,208,224,.28)';ctx3d.beginPath();ctx3d.moveTo(pa.x,pa.y);ctx3d.lineTo(pb.x,pb.y);ctx3d.lineTo(qb.x,qb.y);ctx3d.lineTo(qa.x,qa.y);ctx3d.closePath();ctx3d.fill();ctx3d.strokeStyle='#63b8ca';ctx3d.lineWidth=2;ctx3d.beginPath();ctx3d.moveTo(qa.x,qa.y);ctx3d.lineTo(qb.x,qb.y);ctx3d.stroke();for(const t of [0,.33,.66,1]){const pt=P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,0),top=P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,3);ctx3d.beginPath();ctx3d.moveTo(pt.x,pt.y);ctx3d.lineTo(top.x,top.y);ctx3d.stroke();}}
+        }
+      }
+      for(const w of walls){const length=Math.hypot(w.x2-w.x1,w.y2-w.y1);if(length>.15)face({x:w.x1,y:w.y1},{x:w.x2,y:w.y2},height,'rgba(54,83,74,.72)');}
+      for(const o of openings){const r=plan.rooms[o.roomIndex];if(!r)continue;const center=edge(r,o.side,o.position??.5),half=Math.min(1,r.width/4,r.length/4),a=edge(r,o.side,Math.max(0,(o.position??.5)-half/(o.side==='top'||o.side==='bottom'?r.width:r.length))),b=edge(r,o.side,Math.min(1,(o.position??.5)+half/(o.side==='top'||o.side==='bottom'?r.width:r.length)));const low=o.type==='door'?0:4,high=o.type==='door'?7:6.3;const pts=[[a.x,a.y,low],[b.x,b.y,low],[b.x,b.y,high],[a.x,a.y,high]].map(v=>P(v[0],v[1],v[2]));ctx3d.beginPath();pts.forEach((p,i)=>i?ctx3d.lineTo(p.x,p.y):ctx3d.moveTo(p.x,p.y));ctx3d.closePath();ctx3d.fillStyle=o.type==='window'?'rgba(100,205,232,.66)':'rgba(155,91,52,.74)';ctx3d.fill();ctx3d.strokeStyle=o.type==='window'?'#2c91a9':'#7f492c';ctx3d.lineWidth=1.5;ctx3d.stroke();}
+      const heights={bed:1.5,singleBed:1.5,cupboard:6,wardrobe:6,sofa:3,table:2.5,sideTable:2,desk:2.5,chair:3,dining:2.5,shoeRack:4,pooja:5,mirror:6,fridge:6,stove:3,sink:3,washbasin:3,toilet:2.5,shower:7,bathtub:2,tv:4,washing:3,geyser:5,fan:.4,light:.2,plant:3,stairs:8,waterTank:5,bike:4,car:4,person:5.5,boy:5.5,girl:5.5};
+      for(const f of furniture){const z=heights[f.type]||3,x=f.left,y=f.top,w=f.width,l=f.length;if(f.type==='person'||f.type==='boy'||f.type==='girl'){const foot=P(x+w/2,y+l/2,0),head=P(x+w/2,y+l/2,z);ctx3d.strokeStyle=f.type==='girl'?'#bc6a94':'#386d9c';ctx3d.lineWidth=4;ctx3d.beginPath();ctx3d.moveTo(foot.x,foot.y);ctx3d.lineTo(head.x,head.y+5);ctx3d.stroke();ctx3d.fillStyle='#e3b883';ctx3d.beginPath();ctx3d.arc(head.x,head.y,Math.max(3,s*.12),0,Math.PI*2);ctx3d.fill();continue;}
+        polygon([[x,y,z],[x+w,y,z],[x+w,y+l,z],[x,y+l,z]],'#eac98e','#8f7148',1);
+        face({x,y},{x:x+w,y},z,'rgba(202,158,94,.85)');face({x:x+w,y},{x:x+w,y:y+l},z,'rgba(173,126,70,.86)');face({x:x+w,y:y+l},{x,y:y+l},z,'rgba(191,145,83,.82)');face({x,y:y+l},{x,y},z,'rgba(214,174,112,.84)');
+        const c=P(x+w/2,y+l/2,z);ctx3d.fillStyle='#443a2b';ctx3d.font='bold 11px Arial';ctx3d.textAlign='center';ctx3d.fillText(f.label||FURNITURE[f.type]?.label||'सामान',c.x,c.y);
+      }
+      ctx3d.fillStyle='#375c51';ctx3d.font='bold 14px Arial';ctx3d.textAlign='left';ctx3d.fillText('3D अनुमानित दृश्य · गैलरी/बालकनी नाम वाले कमरे में काँच की रेलिंग',12,20);
+    }
+    function pointFromEvent(e){const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(plan.width,(e.clientX-r.left-4)/scale)),y:Math.max(0,Math.min(plan.length,(e.clientY-r.top-4)/scale))};}
+    function makeWall(a,b){if(!a||!b)return null;if(Math.abs(b.x-a.x)>=Math.abs(b.y-a.y))return{x1:roundHalf(a.x),y1:roundHalf(a.y),x2:roundHalf(b.x),y2:roundHalf(a.y)};return{x1:roundHalf(a.x),y1:roundHalf(a.y),x2:roundHalf(a.x),y2:roundHalf(b.y)};}
+    function placeOpening(point,type){
+      const i=plan.rooms.findIndex(r=>point.x>=r.left&&point.x<=r.left+r.width&&point.y>=r.top&&point.y<=r.top+r.length);if(i<0){$('status').textContent='Darwaza ya khidki rakhne ke liye kisi kamre ke andar click karein.';return;}
+      const location=openingLocation(plan.rooms[i],point);
+      openings.push({roomIndex:i,type,...location});$('status').textContent=(type==='door'?'दरवाजा':'खिड़की')+' लगा दिया।';draw();
+    }
+    function openingLocation(room,point){const edges=[['top',Math.abs(point.y-room.top)],['bottom',Math.abs(room.top+room.length-point.y)],['left',Math.abs(point.x-room.left)],['right',Math.abs(room.left+room.width-point.x)]].sort((a,b)=>a[1]-b[1]),side=edges[0][0],along=side==='top'||side==='bottom'?(point.x-room.left)/room.width:(point.y-room.top)/room.length;return{side,position:Math.max(.1,Math.min(.9,along))};}
+    function openingCenter(opening){const r=plan.rooms[opening.roomIndex];if(!r)return null;const p=opening.position??.5;if(opening.side==='top'||opening.side==='bottom')return{x:r.left+r.width*p,y:opening.side==='top'?r.top:r.top+r.length};return{x:opening.side==='left'?r.left:r.left+r.width,y:r.top+r.length*p};}
+    function nearestOpeningIndex(point){let best=-1,bestPixels=28;for(let i=0;i<openings.length;i++){const c=openingCenter(openings[i]);if(!c)continue;const pixels=Math.hypot((c.x-point.x)*scale,(c.y-point.y)*scale);if(pixels<bestPixels){bestPixels=pixels;best=i;}}return best;}
+    function placeFurniture(point){const type=$('furnitureType').value,spec=FURNITURE[type];let width=spec?.width,length=spec?.length,label=spec?.label;if(type==='custom'){width=Number($('customWidth').value);length=Number($('customLength').value);label=$('customName').value.trim()||'अपनी चीज़';if(!Number.isFinite(width)||!Number.isFinite(length)||width<=0||length<=0){$('status').textContent='अपनी चीज़ की सही चौड़ाई और लंबाई भरें।';return;}}if(!label||width>plan.width||length>plan.length){$('status').textContent='यह सामान प्लॉट से बड़ा है।';return;}const item={type,label,width,length,left:roundHalf(Math.max(0,Math.min(plan.width-width,point.x-width/2))),top:roundHalf(Math.max(0,Math.min(plan.length-length,point.y-length/2)))};furniture.push(item);selectedFurniture=furniture.length-1;$('status').textContent=label+' रख दिया।';draw();}
+    function furnitureAt(point){for(let i=furniture.length-1;i>=0;i--){const f=furniture[i];if(point.x>=f.left&&point.x<=f.left+f.width&&point.y>=f.top&&point.y<=f.top+f.length)return i;}return-1;}
+    function furnitureOverlap(a,b){return a.left<b.left+b.width&&a.left+a.width>b.left&&a.top<b.top+b.length&&a.top+a.length>b.top;}
+    function copySelectedFurniture(){if(selectedFurniture<0)return;const original=furniture[selectedFurniture],offsets=[[1,1],[-1,1],[1,-1],[-1,-1],[2,0],[0,2],[-2,0],[0,-2]];let copy=null;for(const [dx,dy] of offsets){const candidate={...original,left:roundHalf(Math.max(0,Math.min(plan.width-original.width,original.left+dx))),top:roundHalf(Math.max(0,Math.min(plan.length-original.length,original.top+dy)))};if(!furniture.some((item,i)=>i!==selectedFurniture&&furnitureOverlap(candidate,item))){copy=candidate;break;}}if(!copy){$('status').textContent='Paas mein khaali jagah nahi hai; pehle jagah khaali karein.';return;}furniture.push(copy);selectedFurniture=furniture.length-1;$('status').textContent=(copy.label||FURNITURE[copy.type]?.label||'सामान')+' की copy बन गई।';draw();}
+    function bindEditor(){
+      canvas.onpointerdown=e=>{
+        const mode=$('toolMode').value,p=pointFromEvent(e);
+        if(mode==='selectWall'){selectedWall=wallAt(p);$('status').textContent=selectedWall>=0?'दीवार चुनी गई; अब चुनी दीवार हटाएँ दबाएँ।':'दीवार पर click करें।';draw();}
+        else if(mode==='pan'){panStart={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.classList.add('panning');}
+        else if(mode==='move'){const i=plan.rooms.findIndex(r=>p.x>=r.left&&p.x<=r.left+r.width&&p.y>=r.top&&p.y<=r.top+r.length);if(i>=0){const r=plan.rooms[i];roomDrag={i,startX:p.x,startY:p.y,left:r.left,top:r.top};}}
+        else if(mode==='placeText'){const text=$('mapTextInput').value.trim();if(text){mapTexts.push({text,x:p.x,y:p.y});draw();$('status').textContent='लिखावट नक्शे पर रख दी।';}else $('status').textContent='पहले लिखावट का text box भरें।';}
+        else if(mode==='mark'){markDrag={type:$('markType').value,x1:p.x,y1:p.y,x2:p.x,y2:p.y};}
+        else if(mode==='moveMark'||mode==='resizeMark'){selectedMark=marks.findIndex(m=>Math.hypot((m.x1+m.x2)/2-p.x,(m.y1+m.y2)/2-p.y)<2.5);if(selectedMark>=0){const m=marks[selectedMark];markDrag=mode==='moveMark'?{move:true,index:selectedMark,dx:p.x-(m.x1+m.x2)/2,dy:p.y-(m.y1+m.y2)/2}:{resize:true,index:selectedMark};$('status').textContent=mode==='moveMark'?'निशान को खींचकर नई जगह ले जाएँ।':'किनारे को खींचकर निशान छोटा-बड़ा करें।';}else $('status').textContent='पहले निशान पर click करें।';draw();}
+        else if(mode==='door'||mode==='window')placeOpening(p,mode);
+        else if(mode==='moveOpening'){const i=nearestOpeningIndex(p);if(i>=0){openingDrag={index:i};$('status').textContent='Marker ko drag karke nayi deewar par chhodo.';}else $('status').textContent='Jis darwaze ya khidki ko badalna hai, uske nishaan par click karke kheecho.';}
+        else if(mode==='furniture')placeFurniture(p);
+        else if(mode==='moveFurniture'){const i=furnitureAt(p);selectedFurniture=i;if(i>=0){const f=furniture[i];furnitureDrag={i,startX:p.x,startY:p.y,left:f.left,top:f.top};$('status').textContent='Samaan ko nayi jagah drag karein.';}else $('status').textContent='Samaan ke box par click karke kheecho.';draw();}
+        else{dragStart=p;dragNow=p;}
+        canvas.setPointerCapture(e.pointerId);e.preventDefault();
+      };
+      canvas.onpointermove=e=>{if(panStart){viewport.scrollLeft=panStart.left-(e.clientX-panStart.x);viewport.scrollTop=panStart.top-(e.clientY-panStart.y);}else if(roomDrag){const p=pointFromEvent(e),r=plan.rooms[roomDrag.i];r.left=roundHalf(Math.max(0,Math.min(plan.width-r.width,roomDrag.left+p.x-roomDrag.startX)));r.top=roundHalf(Math.max(0,Math.min(plan.length-r.length,roomDrag.top+p.y-roomDrag.startY)));draw();}else if(furnitureDrag){const p=pointFromEvent(e),f=furniture[furnitureDrag.i];f.left=roundHalf(Math.max(0,Math.min(plan.width-f.width,furnitureDrag.left+p.x-furnitureDrag.startX)));f.top=roundHalf(Math.max(0,Math.min(plan.length-f.length,furnitureDrag.top+p.y-furnitureDrag.startY)));draw();}else if(openingDrag){const p=pointFromEvent(e),o=openings[openingDrag.index],r=plan.rooms[o.roomIndex];Object.assign(o,openingLocation(r,p));draw();}else if(dragStart){dragNow=pointFromEvent(e);draw();}};
+      canvas.addEventListener('pointermove',e=>{if(!markDrag)return;const p=pointFromEvent(e);if(markDrag.move){const m=marks[markDrag.index],cx=(m.x1+m.x2)/2,cy=(m.y1+m.y2)/2,dx=p.x-markDrag.dx-cx,dy=p.y-markDrag.dy-cy;m.x1+=dx;m.x2+=dx;m.y1+=dy;m.y2+=dy;}else if(markDrag.resize){const m=marks[markDrag.index];m.x2=p.x;m.y2=p.y;}else{markDrag.x2=p.x;markDrag.y2=p.y;drawMark(markDrag);}draw();});
+      canvas.onpointerup=finishDrag;canvas.onpointercancel=finishDrag;
+      $('zoom').oninput=resizeCanvas;
+      $('deleteSelectedWall').onclick=()=>{if(selectedWall<0)return;walls.splice(selectedWall,1);selectedWall=-1;draw();$('status').textContent='चुनी हुई दीवार हटा दी।';};$('undoWall').onclick=()=>{walls.pop();selectedWall=-1;draw();};$('clearWalls').onclick=()=>{walls=[];selectedWall=-1;draw();};$('clearOpenings').onclick=()=>{openings=[];draw();};
+      $('autoOpenings').onclick=()=>{openings=[];plan.rooms.forEach((r,i)=>{openings.push({roomIndex:i,side:'bottom',type:'door',position:.5},{roomIndex:i,side:'top',type:'window',position:.5});});draw();$('status').textContent='सभी कमरों पर शुरुआती दरवाजे और खिड़कियाँ लगा दीं।';};
+      $('furnitureType').onchange=()=>{const custom=$('furnitureType').value==='custom';$('customNameWrap').hidden=!custom;$('customSizeWrap').hidden=!custom;};
+      $('show2d').onclick=()=>{viewport.hidden=false;viewport3d.hidden=true;$('status').textContent='2D नक्शा: कमरे और सामान mouse से बदलें।';};
+      $('show3d').onclick=()=>{viewport.hidden=true;viewport3d.hidden=false;draw3D();$('status').textContent='3D अनुमानित दृश्य। बदलाव करने के लिए 2D नक्शे पर लौटें।';};
+      $('copyFurniture').onclick=copySelectedFurniture;
+      $('deleteFurniture').onclick=()=>{if(selectedFurniture<0)return;furniture.splice(selectedFurniture,1);selectedFurniture=-1;draw();$('status').textContent='चुना सामान हटा दिया।';};
+    }
+    function finishDrag(){
+      if(roomDrag){const r=plan.rooms[roomDrag.i],bad=plan.rooms.some((o,i)=>i!==roomDrag.i&&overlap(r,o));if(bad){r.left=roomDrag.left;r.top=roomDrag.top;$('status').textContent='यह जगह दूसरे कमरे से टकरा रही है; कमरा वापस पुरानी जगह पर रखा।';}else $('status').textContent='कमरे की जगह बदल गई।';}
+      if(openingDrag)$('status').textContent='दरवाजा/खिड़की नई जगह पर रख दी।';
+      if(furnitureDrag){const f=furniture[furnitureDrag.i],bad=furniture.some((o,i)=>i!==furnitureDrag.i&&furnitureOverlap(f,o));if(bad){f.left=furnitureDrag.left;f.top=furnitureDrag.top;$('status').textContent='यह सामान दूसरे सामान से टकराता है; पुरानी जगह पर रखा।';}else $('status').textContent='फर्नीचर की जगह बदल गई।';}
+      if(markDrag&&!markDrag.move&&!markDrag.resize){marks.push(markDrag);selectedMark=marks.length-1;$('status').textContent='निशान जोड़ दिया।';}
+      if(markDrag&&markDrag.resize)$('status').textContent='निशान का आकार बदल गया।';
+      if(dragStart&&dragNow){const w=makeWall(dragStart,dragNow);if(w&&Math.hypot(w.x2-w.x1,w.y2-w.y1)>=.5){walls.push(w);$('status').textContent='दीवार जोड़ दी।';}}
+      dragStart=null;dragNow=null;roomDrag=null;openingDrag=null;furnitureDrag=null;markDrag=null;panStart=null;viewport.classList.remove('panning');draw();
+    }
+    function savePlan(){if(!plan)return;try{localStorage.setItem(STORAGE_KEY,JSON.stringify({plan,walls,openings,furniture,mapTexts,marks,scale}));$('loadSavedButton').disabled=false;$('status').textContent='नक्शा इसी डिवाइस के browser में सेव हो गया।';}catch(e){alert('सेव नहीं हो पाया। Browser storage उपलब्ध नहीं है।');}}
+    function loadProject(data){if(!data||!data.plan||!Array.isArray(data.plan.rooms)||!data.plan.rooms.length)throw new Error('यह नक्शा फ़ाइल सही नहीं है।');renderPlan(data.plan,Array.isArray(data.walls)?data.walls:[],Array.isArray(data.openings)?data.openings:[],data.scale,Array.isArray(data.furniture)?data.furniture:[]);mapTexts=Array.isArray(data.mapTexts)?data.mapTexts:[];marks=Array.isArray(data.marks)?data.marks:[];draw();}
+    $('loadSavedButton').disabled=!localStorage.getItem(STORAGE_KEY);
+    $('loadSavedButton').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){alert('अभी कोई सेव नक्शा नहीं है।');return;}loadProject(JSON.parse(raw));}catch(e){alert(e.message||'सेव नक्शा नहीं खुल पाया।');}});
+    function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+    function downloadJson(){if(!plan)return;downloadBlob(new Blob([JSON.stringify({plan,walls,openings,furniture,mapTexts,marks,scale},null,2)],{type:'application/json'}),'shree-sawariya-naksha.json');}
+    function importJson(e){const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{loadProject(JSON.parse(reader.result));$('status').textContent='नक्शा फ़ाइल खुल गई।';}catch(error){alert(error.message||'यह नक्शा फ़ाइल नहीं खुली।');}};reader.readAsText(file);e.target.value='';}
+    function downloadPng(){if(!canvas)return;canvas.toBlob(blob=>{if(blob)downloadBlob(blob,'shree-sawariya-naksha.png');},'image/png');}
+  </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script></body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Shree Sawariya House Planner",
+  "short_name": "Shree Sawariya",
+  "description": "घर का 2D नक्शा बनाने का आसान planner",
+  "lang": "hi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f1ed",
+  "theme_color": "#743047",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
